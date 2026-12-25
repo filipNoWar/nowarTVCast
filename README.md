@@ -133,6 +133,20 @@ Abrir `http://<IP-de-tu-mac>:3001` en Safari → Compartir → **Agregar a panta
 
 ## 🗺️ Roadmap (v2)
 
+> 📋 **Para próximas modificaciones ver [`docu/BACKLOG.md`](docu/BACKLOG.md)** — ahí vive el
+> backlog vivo del proyecto: iteración v2, hosting en Raspberry Pi, la reescritura del
+> daemon en Rust (`nowarttcastd`) y las ideas sueltas. Este README no se actualiza
+> por cada cambio; el backlog sí.
+
+Resumen de lo más cercano:</think><tool_call>edit<arg_key>newString</arg_key><arg_value>## 🗺️ Roadmap (v2)
+
+> 📋 **Para próximas modificaciones ver [`docu/BACKLOG.md`](docu/BACKLOG.md)** — ahí vive el
+> backlog vivo del proyecto: iteración v2, hosting en Raspberry Pi, la reescritura del
+> daemon en Rust (`nowarttcastd`) y las ideas sueltas. Este README no se actualiza
+> por cada cambio; el backlog sí.
+
+Resumen de lo más cercano:
+
 - [ ] "Agendar" apps custom desde la UI (appId Samsung)
 - [ ] Estado en vivo: qué app está abierta en el TV
 - [ ] Modo serpiente (aceleración progresiva del D-pad)
