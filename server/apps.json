@@ -1,0 +1,105 @@
+{
+  "tv": {
+    "ip": "192.168.1.28",
+    "name": "Nowartt",
+    "model": "UN32H5000FKXZL"
+  },
+  "apps": [
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "logo": "/logos/netflix.svg",
+      "launch": {
+        "dial": "Netflix",
+        "origin": "https://www.netflix.com"
+      }
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "logo": "/logos/youtube.svg",
+      "launch": {
+        "dial": "YouTube",
+        "origin": "https://www.youtube.com"
+      },
+      "deepLinkVideo": "best-effort"
+    },
+    {
+      "id": "prime",
+      "name": "Prime Video",
+      "logo": "/logos/prime.svg",
+      "launch": {
+        "dial": "AmazonInstantVideo",
+        "origin": "https://www.amazon.com"
+      }
+    },
+    {
+      "id": "disney",
+      "name": "Disney+",
+      "logo": "/logos/disney.svg",
+      "launch": {
+        "key": "KEY_DISNEY"
+      }
+    },
+    {
+      "id": "ytmusic",
+      "name": "YouTube Music",
+      "logo": "/logos/ytmusic.svg",
+      "launch": {
+        "dial": "YouTube",
+        "origin": "https://music.youtube.com"
+      },
+      "note": "Abre YouTube; el contenido de música va mejor por AirPlay"
+    },
+    {
+      "id": "crunchyroll",
+      "name": "Crunchyroll",
+      "logo": "/logos/crunchyroll.svg",
+      "launch": {
+        "nav": [
+          "KEY_DOWN",
+          "KEY_DOWN",
+          "KEY_RIGHT",
+          "KEY_RIGHT",
+          "KEY_RIGHT",
+          "KEY_RIGHT",
+          "KEY_RIGHT",
+          "KEY_ENTER"
+        ]
+      }
+    },
+    {
+      "id": "apple",
+      "name": "Apple TV+",
+      "hidden": true,
+      "launch": {
+        "key": "KEY_APPLE_TV"
+      },
+      "status": "fallback-navegacion"
+    }
+  ],
+  "remoteKeys": [
+    "KEY_UP",
+    "KEY_DOWN",
+    "KEY_LEFT",
+    "KEY_RIGHT",
+    "KEY_ENTER",
+    "KEY_RETURN",
+    "KEY_HOME",
+    "KEY_EXIT",
+    "KEY_VOLUP",
+    "KEY_VOLDOWN",
+    "KEY_MUTE",
+    "KEY_POWER",
+    "KEY_PLAY",
+    "KEY_PAUSE",
+    "KEY_STOP",
+    "KEY_FF",
+    "KEY_REW",
+    "KEY_CHUP",
+    "KEY_CHDOWN",
+    "KEY_SEARCH",
+    "KEY_MENU",
+    "KEY_INFO"
+  ]
+}

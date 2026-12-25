@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#050507">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NowarttCast">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon-180.png">
+<title>NowarttCast</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/style.css?v=11">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-dot" id="statusDot" title="estado del TV"></span>
+    <h1>NowarttCast</h1>
+  </div>
+  <div class="tv-status"><span id="tvStatus">conectando…</span> · <span id="buildTag">v6</span></div>
+</header>
+
+<main>
+  <!-- ============ GRILLA DE APPS ============ -->
+  <section class="apps" id="apps" aria-label="Aplicaciones"></section>
+
+  <!-- ============ PANEL INFERIOR ============ -->
+  <nav class="dock">
+    <button class="dock-btn" id="btnKeyboard" aria-label="Teclado">⌨️</button>
+    <button class="dock-btn" id="btnRemote" aria-label="Control remoto">🎮</button>
+    <button class="dock-btn power" id="btnPower" aria-label="Encender/apagar TV">⏻</button>
+  </nav>
+</main>
+
+<!-- ============ CONTROL REMOTO ============ -->
+<aside class="sheet" id="remoteSheet" hidden>
+  <div class="sheet-head">
+    <h2>Control remoto</h2>
+    <button class="close" data-close>✕</button>
+  </div>
+  <div class="remote">
+    <div class="dpad">
+      <button class="dp-up" data-key="KEY_UP">▲</button>
+      <button class="dp-left" data-key="KEY_LEFT">◀</button>
+      <button class="dp-center" data-key="KEY_ENTER">OK</button>
+      <button class="dp-right" data-key="KEY_RIGHT">▶</button>
+      <button class="dp-down" data-key="KEY_DOWN">▼</button>
+    </div>
+    <div class="remote-row">
+      <button data-key="KEY_HOME" class="pill">⌂ Home</button>
+      <button data-key="KEY_RETURN" class="pill">↩ Atrás</button>
+    </div>
+    <div class="remote-row">
+      <button data-key="KEY_REW" class="pill round">⏪</button>
+      <button data-key="KEY_PLAY" class="pill round">⏯</button>
+      <button data-key="KEY_FF" class="pill round">⏩</button>
+    </div>
+    <div class="remote-row">
+      <div class="vol">
+        <button data-key="KEY_VOLDOWN" class="vol-btn">−</button>
+        <span class="vol-label">VOL</span>
+        <button data-key="KEY_VOLUP" class="vol-btn">+</button>
+      </div>
+      <button data-key="KEY_MUTE" class="pill round" aria-label="Mute">🔇</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ TECLADO ============ -->
+<aside class="sheet" id="keyboardSheet" hidden>
+  <div class="sheet-head">
+    <h2>Teclado del TV</h2>
+    <button class="close" data-close>✕</button>
+  </div>
+  <div class="kb">
+    <input id="kbInput" type="text" placeholder="Escribe para el TV…" autocomplete="off" autocorrect="off" spellcheck="false">
+    <div class="kb-row">
+      <button id="kbSend" class="pill send">Enviar ➤</button>
+      <button data-key="KEY_ENTER" class="pill">⏎ Enter</button>
+      <button data-key="KEY_RETURN" class="pill">↩ Atrás</button>
+    </div>
+    <p class="kb-hint">Gestos: desliza ← para el remoto · → para el teclado</p>
+  </div>
+</aside>
+
+<div class="calib-bar" id="calibBar" hidden>
+  <span class="calib-dot">🔴</span>
+  <span class="calib-name"></span>
+  <button class="calib-ok" onclick="finishCalibration(true)" title="Guardar ruta">✓</button>
+  <button class="calib-no" onclick="finishCalibration(false)" title="Cancelar">✕</button>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="/app.js?v=11"></script>
+<script>
+  // verificador de versión: si la página en caché es vieja, se recarga sola
+  window.__BUILD__ = "v6";
+  addEventListener("load", () => {
+    const t = document.getElementById("buildTag");
+    if (t) t.textContent = window.__BUILD__;
+    try {
+      const seen = localStorage.getItem("build");
+      if (seen && seen !== window.__BUILD__) {
+        localStorage.setItem("build", window.__BUILD__);
+        location.reload(true);
+      } else localStorage.setItem("build", window.__BUILD__);
+    } catch {}
+  });
+</script>
+</body>
+</html>
